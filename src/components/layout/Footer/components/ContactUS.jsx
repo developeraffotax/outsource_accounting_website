@@ -47,7 +47,8 @@ const ContactUS = async () => {
           className="mt-1 h-3 w-3 shrink-0"
         />
         <span className="max-w-[20rem]">
-          61 Bridge Street, Kington, United Kingdom, HR5 3DJ
+          {/* 61 Bridge Street, Kington, United Kingdom, HR5 3DJ */}
+          61 Longfellow Road London E17 8DP
         </span>
       </li>
     </ul>
