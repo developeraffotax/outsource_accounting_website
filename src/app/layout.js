@@ -7,6 +7,7 @@ import TopBar from "@/components/layout/TopBar/TopBar.jsx";
 import Navbar from "@/components/layout/Navbar/Navbar.jsx";
 import Footer from "@/components/layout/Footer/Footer.jsx";
 import APICall from "@/components/shared/buttons/APICall.jsx";
+import PageViewTracker from "@/components/shared/analytics/PageViewTracker.jsx";
 // checking 403
 const inter = localFont({
   src: "../assets/fonts/Inter-VariableFont.ttf",
@@ -163,6 +164,7 @@ export default function RootLayout({ children }) {
         />
         {children}
         <Footer />
+        <PageViewTracker />
 
         <ToastContainer
           position="bottom-right"

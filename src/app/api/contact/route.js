@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { processContactRequest } from "@/lib/controllers/contact.controller";
+import { recordLead } from "@/lib/services/analytics.service";
 
 export async function POST(request) {
   try {
     const body = await request.json();
     const result = await processContactRequest(body);
     console.log("result ", result)
+    if (result.delivered) await recordLead(request, "quote");
     return NextResponse.json(result.body, { status: result.status });
   } catch (error) {
     console.error("Contact form error:", {

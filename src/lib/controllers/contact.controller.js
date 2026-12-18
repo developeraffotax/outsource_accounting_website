@@ -66,7 +66,9 @@ const processContactRequest = async (value) => {
 
   await sendAutoMail(cleanPayload);
 
-  return { status: 200, body: { message: "Success" } };
+  // `delivered` tells the route this was a real enquiry, not the honeypot's
+  // fake success above.
+  return { status: 200, body: { message: "Success" }, delivered: true };
 };
 
 const dataHandler = async (req, res) => {
